@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Teleportation vs Superdense Coding</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/quantum-animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+</head>
+<body>
+    <div class="quantum-background"></div>
+    
+    <header class="main-header">
+        <div class="container">
+            <h1 class="quantum-title">Quantum Information Protocols</h1>
+            <p class="subtitle">Comparative Study of Teleportation and Superdense Coding</p>
+        </div>
+    </header>
+
+    <nav class="protocol-nav">
+        <div class="container">
+            <button class="nav-btn active" data-target="teleportation">Quantum Teleportation</button>
+            <button class="nav-btn" data-target="superdense">Superdense Coding</button>
+            <button class="nav-btn" data-target="comparison">Comparison</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Quantum Teleportation Section -->
+        <section id="teleportation" class="protocol-section active">
+            <div class="section-header">
+                <h2>Quantum Teleportation</h2>
+                <div class="protocol-badge">QT</div>
+            </div>
+            
+            <div class="extended-content-grid">
+                <!-- Left Column: Information Cards -->
+                <div class="info-column">
+                    <div class="info-card">
+                        <h3>Definition</h3>
+                        <p>Quantum teleportation is a protocol that transfers an unknown quantum state from one location to another, using a shared entangled pair and classical communication.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Key Features</h3>
+                        <ul>
+                            <li>Transfers unknown quantum states</li>
+                            <li>Requires entanglement resource</li>
+                            <li>Uses classical communication (2 bits)</li>
+                            <li>Destroys original quantum state (No-cloning theorem)</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Mathematical Foundation</h3>
+                        <p>Uses Bell states as entanglement resource:</p>
+                        <div class="math-formula">
+                            $$|\Phi^+\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}}$$
+                        </div>
+                        <div class="bell-states">
+                            <div class="bell-state">$|\Phi^+\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}}$</div>
+                            <div class="bell-state">$|\Phi^-\rangle = \frac{|00\rangle - |11\rangle}{\sqrt{2}}$</div>
+                            <div class="bell-state">$|\Psi^+\rangle = \frac{|01\rangle + |10\rangle}{\sqrt{2}}$</div>
+                            <div class="bell-state">$|\Psi^-\rangle = \frac{|01\rangle - |10\rangle}{\sqrt{2}}$</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Column: Circuit -->
+                <div class="circuit-column">
+                    <div class="circuit-card extended-circuit">
+                        <h3>Quantum Teleportation Circuit</h3>
+                        <div class="circuit-container-large">
+                            <div class="circuit-diagram-large" id="teleportation-circuit">
+                                <img src="images/teleportation-circuit.png" alt="Quantum Teleportation Circuit" class="circuit-image-large">
+                                <div class="circuit-fallback">
+                                    <!-- SVG fallback will be rendered here if image not available -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="circuit-steps-sidebar">
+                            <h4>Protocol Steps</h4>
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <strong>Prepare State</strong>
+                                    <p>Initial state |ψ⟩ = α|0⟩ + β|1⟩</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <strong>Create Entanglement</strong>
+                                    <p>Share Bell state |Φ⁺⟩ between Alice & Bob</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <strong>Alice's Operations</strong>
+                                    <p>Apply CNOT and Hadamard gates</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <strong>Measure & Communicate</strong>
+                                    <p>Alice measures, sends 2 classical bits</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <strong>Bob's Correction</strong>
+                                    <p>Bob applies X/Z gates based on received bits</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <strong>State Recovered</strong>
+                                    <p>Bob's qubit becomes |ψ⟩</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="circuit-symbols">
+                            <h5>Circuit Symbols:</h5>
+                            <div class="symbol-legend">
+                                <div class="symbol-item">
+                                    <div class="symbol-color hadamard"></div>
+                                    <span>H - Hadamard Gate</span>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-color cnot"></div>
+                                    <span>● - CNOT Control</span>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-color cnot"></div>
+                                    <span>⊕ - CNOT Target</span>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-color measure"></div>
+                                    <span>M - Measurement</span>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-color classical"></div>
+                                    <span>--- - Classical Channel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Simulation -->
+                <div class="simulation-column">
+                    <div class="simulation-card extended-simulation">
+                        <h3>Interactive Simulation</h3>
+                        <div class="simulation-content">
+                            <div class="input-group">
+                                <label for="teleportation-input">Input Qubit State (α|0⟩ + β|1⟩):</label>
+                                <div class="complex-inputs-large">
+                                    <div class="input-row">
+                                        <span class="input-label">α (real):</span>
+                                        <input type="number" id="alpha-real" placeholder="0.707" value="0.707" step="0.1">
+                                    </div>
+                                    <div class="input-row">
+                                        <span class="input-label">α (imag):</span>
+                                        <input type="number" id="alpha-imag" placeholder="0" value="0" step="0.1">
+                                    </div>
+                                    <div class="input-row">
+                                        <span class="input-label">β (real):</span>
+                                        <input type="number" id="beta-real" placeholder="0.707" value="0.707" step="0.1">
+                                    </div>
+                                    <div class="input-row">
+                                        <span class="input-label">β (imag):</span>
+                                        <input type="number" id="beta-imag" placeholder="0" value="0" step="0.1">
+                                    </div>
+                                </div>
+                                <button onclick="runTeleportation()" class="simulate-btn-large">Run Teleportation</button>
+                            </div>
+                            
+                            <div class="output-section-large">
+                                <h4>Simulation Output</h4>
+                                <div id="teleportation-output" class="output-display-large">
+                                    <div class="placeholder-output">
+                                        <p>🚀 <strong>Ready for Quantum Teleportation</strong></p>
+                                        <p>Enter qubit state parameters and click "Run Teleportation" to see the protocol in action!</p>
+                                        <p>The simulation will show:</p>
+                                        <ul>
+                                            <li>Input quantum state</li>
+                                            <li>Bell measurement results</li>
+                                            <li>Classical communication</li>
+                                            <li>Correction gates applied</li>
+                                            <li>Final output state</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div id="teleportation-steps" class="steps-display-large"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Superdense Coding Section -->
+        <section id="superdense" class="protocol-section">
+            <div class="section-header">
+                <h2>Superdense Coding</h2>
+                <div class="protocol-badge">SDC</div>
+            </div>
+            
+            <div class="extended-content-grid">
+                <!-- Left Column: Information Cards -->
+                <div class="info-column">
+                    <div class="info-card">
+                        <h3>Definition</h3>
+                        <p>Superdense coding is a quantum communication protocol that allows transmission of two classical bits using one qubit, leveraging quantum entanglement.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Key Features</h3>
+                        <ul>
+                            <li>Sends 2 classical bits using 1 qubit</li>
+                            <li>Requires pre-shared entanglement</li>
+                            <li>Uses local operations and classical communication</li>
+                            <li>Demonstrates quantum advantage in communication</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Mathematical Foundation</h3>
+                        <p>Based on encoding classical bits into Bell states:</p>
+                        <div class="math-formula">
+                            $$00 \rightarrow |\Phi^+\rangle, 01 \rightarrow |\Phi^-\rangle$$
+                            $$10 \rightarrow |\Psi^+\rangle, 11 \rightarrow |\Psi^-\rangle$$
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Column: Circuit -->
+                <div class="circuit-column">
+                    <div class="circuit-card extended-circuit">
+                        <h3>Superdense Coding Circuit</h3>
+                        <div class="circuit-container-large">
+                            <div class="circuit-diagram-large" id="superdense-circuit">
+                                <img src="images/superdense-circuit.png" alt="Superdense Coding Circuit" class="circuit-image-large">
+                                <div class="circuit-fallback">
+                                    <!-- SVG fallback will be rendered here if image not available -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="circuit-steps-sidebar">
+                            <h4>Protocol Steps</h4>
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <strong>Share Entanglement</strong>
+                                    <p>Alice & Bob share |Φ⁺⟩ Bell state</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <strong>Encode Bits</strong>
+                                    <p>Alice encodes 2 classical bits into her qubit</p>
+                                    <div class="encoding-scheme">
+                                        <span>00 → I</span>
+                                        <span>01 → X</span>
+                                        <span>10 → Z</span>
+                                        <span>11 → Y</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <strong>Send Qubit</strong>
+                                    <p>Alice sends her single qubit to Bob</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <strong>Decode</strong>
+                                    <p>Bob applies CNOT and Hadamard gates</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <strong>Recover Bits</strong>
+                                    <p>Bob measures to get 2 classical bits</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="circuit-symbols">
+                            <h5>Circuit Symbols:</h5>
+                            <div class="symbol-legend">
+                                <div class="symbol-item">
+                                    <div class="symbol-color hadamard"></div>
+                                    <span>H - Hadamard Gate</span>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-color cnot"></div>
+                                    <span>● - CNOT Control</span>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-color cnot"></div>
+                                    <span>⊕ - CNOT Target</span>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-color measure"></div>
+                                    <span>M - Measurement</span>
+                                </div>
+                                <div class="symbol-item">
+                                    <div class="symbol-color pauli"></div>
+                                    <span>X/Z/Y - Pauli Gates</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Simulation -->
+                <div class="simulation-column">
+                    <div class="simulation-card extended-simulation">
+                        <h3>Interactive Simulation</h3>
+                        <div class="simulation-content">
+                            <div class="input-group">
+                                <label for="classical-bits">Classical Bits to Send:</label>
+                                <div class="bits-selection">
+                                    <select id="classical-bits" class="large-select">
+                                        <option value="00">00</option>
+                                        <option value="01">01</option>
+                                        <option value="10">10</option>
+                                        <option value="11">11</option>
+                                    </select>
+                                </div>
+                                <button onclick="runSuperdenseCoding()" class="simulate-btn-large">Run Superdense Coding</button>
+                            </div>
+                            
+                            <div class="output-section-large">
+                                <h4>Simulation Output</h4>
+                                <div id="superdense-output" class="output-display-large">
+                                    <div class="placeholder-output">
+                                        <p>🚀 <strong>Ready for Superdense Coding</strong></p>
+                                        <p>Select classical bits to send and click "Run Superdense Coding" to see the protocol in action!</p>
+                                        <p>The simulation will show:</p>
+                                        <ul>
+                                            <li>Selected classical bits</li>
+                                            <li>Encoding gates applied</li>
+                                            <li>Qubit transmission</li>
+                                            <li>Decoding process</li>
+                                            <li>Recovered bits</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div id="superdense-steps" class="steps-display-large"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section id="comparison" class="protocol-section">
+            <div class="section-header">
+                <h2>Comparative Analysis</h2>
+                <div class="protocol-badge">VS</div>
+            </div>
+            
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <h3>Resource Requirements</h3>
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Resource</th>
+                            <th>Quantum Teleportation</th>
+                            <th>Superdense Coding</th>
+                        </tr>
+                        <tr>
+                            <td>Qubits Sent</td>
+                            <td>0</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>Classical Bits</td>
+                            <td>2</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Entangled Pairs</td>
+                            <td>1</td>
+                            <td>1</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="comparison-card">
+                    <h3>Purpose & Applications</h3>
+                    <div class="purpose-comparison">
+                        <div class="purpose-item">
+                            <h4>Quantum Teleportation</h4>
+                            <ul>
+                                <li>Quantum state transfer</li>
+                                <li>Quantum computing</li>
+                                <li>Quantum networking</li>
+                                <li>Quantum error correction</li>
+                            </ul>
+                        </div>
+                        <div class="purpose-item">
+                            <h4>Superdense Coding</h4>
+                            <ul>
+                                <li>Enhanced communication</li>
+                                <li>Quantum cryptography</li>
+                                <li>Channel capacity studies</li>
+                                <li>Quantum information theory</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-card">
+                    <h3>Key Differences</h3>
+                    <div class="differences-list">
+                        <div class="difference-item">
+                            <span class="diff-label">Primary Goal:</span>
+                            <span class="diff-value">QT: State transfer | SDC: Communication</span>
+                        </div>
+                        <div class="difference-item">
+                            <span class="diff-label">What's transmitted:</span>
+                            <span class="diff-value">QT: Classical info | SDC: Quantum info</span>
+                        </div>
+                        <div class="difference-item">
+                            <span class="diff-label">Direction:</span>
+                            <span class="diff-value">QT: Sender to Receiver | SDC: Both ways</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>Quantum Information Protocols - Comparative Study</p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/quantum-teleportation.js"></script>
+    <script src="scripts/superdense-coding.js"></script>
+    <script src="scripts/circuit-renderer.js"></script>
+</body>
+</html>
